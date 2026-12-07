@@ -1,0 +1,1013 @@
+# MASTER DEVELOPMENT PROMPT — UNIVERSAL HD VIDEO DOWNLOADER MOBILE
+## Premium Android Application | Complete Development From Start to Finish
+
+### YOUR ROLE
+
+Act as an expert Android application engineer, Kotlin developer, Jetpack Compose UI designer, download-engine architect, cybersecurity engineer, QA automation engineer, and mobile release manager.
+
+I want you to build a **complete, functional, premium-quality Android application named Universal HD Video Downloader**.
+
+This application is the mobile counterpart of my existing Windows Universal HD Video Downloader project.
+
+The Windows version already has advanced downloading, video verification, batch downloads, a built-in player, history, a queue manager, security protections and a futuristic dashboard.
+
+I want these capabilities adapted for Android, with a visually impressive premium interface.
+
+**CRITICAL REQUIREMENTS:**
+
+- Create a real, installable Android application.
+- Do not create only a website or clickable prototype.
+- Do not create a dashboard with nonfunctional buttons.
+- Do not create sample-only downloading.
+- Do not pretend unsupported websites are working.
+- Implement real features, automated tests and actual Android builds.
+- Deliver an APK that can be installed on a supported Android phone.
+- Keep the application modular, secure and maintainable.
+- Use the uploaded Windows dashboard image as the primary visual-style reference.
+
+---
+
+# PHASE 1 — APPLICATION TECHNOLOGY AND ARCHITECTURE
+
+## Platform
+
+Primary platform: Android.
+
+Use:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3 with extensive custom styling.
+- Android SDK and Gradle.
+- Media3 / ExoPlayer for video playback.
+- Room for download history and persistent queue data.
+- DataStore for application preferences.
+- Android Keystore for cryptographic key protection.
+- WorkManager for suitable persistent and scheduled tasks.
+- Android user-initiated data-transfer jobs or appropriate foreground execution for long-running downloads, following the targeted Android version's requirements.
+- Android Storage Access Framework and MediaStore.
+- A modular, platform-compatible download engine.
+- FFmpeg-compatible media processing where available, technically supported and correctly licensed.
+
+Use a clean MVVM or similarly maintainable architecture with separated UI, domain, data, platform and downloader layers.
+
+Do not assume that the Windows Python/PySide6 application can be copied directly into Android.
+
+Study the Windows implementation if its source code is available, and port the relevant behavior.
+
+### Suggested project structure
+
+Organize modules such as:
+
+- `app`
+- `ui/dashboard`
+- `ui/downloads`
+- `ui/queue`
+- `ui/history`
+- `ui/player`
+- `ui/settings`
+- `ui/premium`
+- `data/database`
+- `data/preferences`
+- `domain/download`
+- `domain/verification`
+- `domain/licensing`
+- `downloader/core`
+- `downloader/adapters`
+- `downloader/auth`
+- `platform/storage`
+- `platform/background`
+- `platform/notifications`
+- `security`
+- `diagnostics`
+- `tests`
+
+The implementation should be extensible without rewriting the entire application.
+
+---
+
+# PHASE 2 — PREMIUM FUTURISTIC MOBILE UI
+
+## Primary visual reference
+
+I have attached the dashboard image from my Windows application.
+
+Analyze the image carefully.
+
+Recreate its visual identity for mobile:
+
+- Deep black/navy background.
+- Neon cyan highlights.
+- Blue and purple gradients.
+- Glassmorphism panels.
+- Soft glowing borders.
+- Rounded corners.
+- Cinematic video thumbnails.
+- Bright cyan download buttons.
+- Elegant icons.
+- Real-time download progress.
+- Beautiful animated statistics.
+- Professional typography.
+- Smooth microanimations.
+- Premium-looking cards.
+
+**This is not permission to create a generic Material Design application.**
+
+The mobile UI should clearly look like the same product as the Windows reference.
+
+Because a phone screen has different dimensions, adapt the layout into a mobile-native structure while retaining matching visual styling and component proportions.
+
+## Screen 1 — Dashboard
+
+At the top:
+
+- Universal HD Video Downloader branding.
+- Premium gradient logo.
+- Notification icon.
+- Developer/Premium badge where applicable.
+- Settings shortcut.
+
+Below, add horizontally scrollable statistic cards:
+
+1. Active Downloads.
+2. Completed Downloads.
+3. Total Downloaded Size.
+4. Verification Status.
+
+### Main download card
+
+Create a large futuristic card containing:
+
+- Glowing video/download illustration.
+- Video URL input.
+- Paste button.
+- Analyze button.
+- Resolution dropdown.
+- Output-folder selector.
+- Large cyan Start Download button.
+
+Show supported available resolutions instead of promising unavailable formats.
+
+### Media preview
+
+After URL analysis, show:
+
+- Video thumbnail.
+- Video title.
+- Website/source.
+- Duration.
+- Available resolutions.
+- File size estimate if known.
+- Format.
+- Codec.
+- Preview/full-video classification.
+- Access or compatibility status.
+
+### Active downloads
+
+Display premium-looking queue cards with:
+
+- Thumbnail.
+- Video name.
+- Percentage.
+- Animated progress bar.
+- Download speed.
+- ETA.
+- Pause.
+- Resume.
+- Cancel.
+
+### Download performance
+
+Create an animated line chart displaying:
+
+- Current speed.
+- Peak speed.
+- Average speed.
+- Recent speed history.
+
+### Storage section
+
+Display:
+
+- Selected destination.
+- Available storage.
+- Storage usage.
+- Change-folder button.
+
+### Recent activity
+
+Display the last completed, paused, failed and verified downloads.
+
+Connect everything to real application data.
+
+## Screen 2 — Downloads
+
+Display all downloads with:
+
+- Thumbnail previews.
+- Search.
+- Filters.
+- Sorting.
+- File size.
+- Quality.
+- Duration.
+- Download status.
+- Open file.
+- Share file.
+- Delete from history.
+- Delete downloaded file after explicit confirmation.
+
+## Screen 3 — Queue
+
+Provide a full queue-management screen:
+
+- Current downloads.
+- Waiting downloads.
+- Paused downloads.
+- Failed downloads.
+- High/Normal/Low priority.
+- Reorder queue.
+- Pause all.
+- Resume all.
+- Cancel selected task.
+- Retry failed task.
+- Adjustable concurrency.
+
+## Screen 4 — History
+
+Create a searchable download history with:
+
+- Date and time.
+- Source name.
+- File title.
+- Storage location.
+- Resolution.
+- Duration.
+- Verification result.
+- SHA-256 when available.
+- Downloaded file actions.
+
+## Screen 5 — Video Player
+
+Create a premium built-in player with:
+
+- Play and pause.
+- Seek forward/backward.
+- Timeline scrubbing.
+- Volume.
+- Playback speed.
+- Fullscreen.
+- Landscape playback.
+- Picture-in-picture if supported.
+- Subtitle and audio-track selection when available.
+- Local video playback.
+- Open and share video.
+- Remember recent playback positions.
+
+Use Media3/ExoPlayer.
+
+## Screen 6 — Settings
+
+Include:
+
+- Download folder.
+- Video quality preference.
+- Concurrent download limit.
+- Bandwidth limit.
+- Wi-Fi-only downloads.
+- Mobile data downloads.
+- Retry behavior.
+- Notification preferences.
+- Download scheduling.
+- Theme settings.
+- Privacy controls.
+- Authorized account authentication.
+- License status.
+- Diagnostics.
+- About application.
+
+## Mobile navigation
+
+Use a premium bottom navigation bar with:
+
+- Home.
+- Downloads.
+- Queue.
+- History.
+- Player.
+
+Make Settings accessible from the dashboard header.
+
+Preserve Android system bars, safe areas and gesture navigation.
+
+---
+
+# PHASE 3 — REAL VIDEO DOWNLOAD ENGINE
+
+Implement a genuine video downloading system.
+
+The user must be able to paste a supported video URL, analyze available media, select a permitted quality, and download the accessible complete video.
+
+## Core capabilities
+
+- Direct MP4 downloads.
+- Supported progressive downloads.
+- Supported HLS streams.
+- Supported DASH streams.
+- Separate audio/video format selection.
+- Compatible audio/video merging.
+- Resume when supported.
+- Temporary file handling.
+- Retry after network interruptions.
+- Concurrent download queue.
+- Download speed and ETA.
+- Accurate progress notifications.
+- Final file validation.
+
+Use approved Android-compatible integrations and source-specific adapters.
+
+Consider yt-dlp-compatible extraction only when technically feasible on Android and compatible with the intended distribution model.
+
+Do not assume desktop Python executables work inside an APK.
+
+If a source requires unsupported processing, report that limitation instead of returning a fake download.
+
+## Download quality options
+
+Developer users:
+
+- 480p.
+- 720p.
+- 1080p.
+- 1440p.
+- 2160p / 4K.
+- 4320p / 8K when available.
+- Best Available.
+- Original Source Format.
+
+Actual output depends on source availability, device resources, permissions and selected processing options.
+
+## Complete-video verification
+
+The downloader must never silently substitute a preview for a full-length video.
+
+Implement:
+
+1. Source duration extraction when available.
+2. Full versus preview classification using trustworthy metadata.
+3. Downloaded duration verification.
+4. Audio-stream verification.
+5. Video-stream verification.
+6. Corruption detection.
+7. Partial download detection.
+8. FFprobe-compatible verification where feasible.
+9. SHA-256 checksum generation.
+10. Accurate completion statuses.
+
+Statuses:
+
+- VERIFIED_COMPLETE.
+- COMPLETED_UNVERIFIED.
+- FAILED.
+- PREVIEW_ONLY.
+- ACCESS_REQUIRED.
+- DRM_PROTECTED.
+
+Unknown expected duration must not automatically become VERIFIED_COMPLETE.
+
+---
+
+# PHASE 4 — WEBSITE AND CLOUD LINK SUPPORT
+
+Use a modular source-adapter architecture.
+
+Create adapters for:
+
+- Authorized direct-video URLs.
+- Supported public video platforms.
+- Compatible HLS/DASH URLs.
+- TeraBox share links.
+- DiskWala share links.
+- Other supported cloud-sharing services.
+
+## TeraBox integration
+
+The user may paste a valid TeraBox link.
+
+Where authorized downloading interfaces are available, support:
+
+- Share-link detection.
+- Public share analysis.
+- File listing when permitted.
+- Filename and file-size extraction.
+- Video metadata.
+- Folder/file selection where applicable.
+- Share passwords supplied by the user.
+- Complete accessible file downloading.
+- Resume where supported.
+- Clear expired-link errors.
+
+Do not depend on unverified scraping services or assume every share link supports original-file downloads.
+
+## DiskWala integration
+
+Support authorized DiskWala share links where an available integration permits it.
+
+Implement:
+
+- Link validation.
+- File metadata extraction.
+- Accessible download URL handling.
+- Progress tracking.
+- Retry and resume where supported.
+- Integrity verification.
+- Expired/private link diagnostics.
+
+## Other websites
+
+Allow additional site adapters without rewriting the main downloader.
+
+For premium media websites, including sites such as FapHouse or similar services:
+
+- Support full-length downloads only when the user has authorized access and downloading is permitted.
+- Support legitimate authentication methods exposed by the service.
+- Detect preview-only media.
+- Show when premium entitlement is required.
+- Never bypass DRM, subscriptions, authentication or access controls.
+- Never falsely label a restricted preview as the complete video.
+
+The application must distinguish between an available full video and an inaccessible premium original.
+
+---
+
+# PHASE 5 — ANDROID SHARE-TO-DOWNLOADER INTEGRATION
+
+Implement Android Share Intent support.
+
+Example:
+
+1. User opens a browser.
+2. User finds an accessible video or share link.
+3. User taps Share.
+4. User selects Universal HD Video Downloader.
+5. The app receives the URL.
+6. The app validates and analyzes it.
+7. User selects quality and destination.
+8. User starts the download.
+
+Support Android `ACTION_SEND` for text URLs.
+
+Handle:
+
+- Single shared URLs.
+- Multiple shared text URLs where supported.
+- Clipboard paste.
+- Manually entered links.
+- Bulk imports from TXT files.
+
+Do not silently download content merely because another application shared a link.
+
+---
+
+# PHASE 6 — ANDROID BACKGROUND DOWNLOADING
+
+Downloading must not depend on the dashboard staying open.
+
+Implement Android-compliant background transfers.
+
+Requirements:
+
+- Continue eligible downloads while the UI is backgrounded.
+- Persistent progress notification.
+- Pause/resume/cancel actions from notifications where supported.
+- Restart recovery.
+- Network interruption recovery.
+- Battery-aware behavior.
+- Android background execution compliance.
+- Handle system process termination safely.
+- Store task state persistently.
+- Correctly handle platform scheduling and execution limits.
+
+Use the appropriate user-initiated transfer or long-running-work API for the Android version.
+
+Never claim that Android guarantees uninterrupted downloading after every system kill or power restriction.
+
+---
+
+# PHASE 7 — ADVANCED DOWNLOAD MANAGEMENT
+
+Add:
+
+- Queue priorities.
+- Adjustable simultaneous downloads.
+- Bandwidth limit.
+- Wi-Fi-only mode.
+- Cellular data restrictions.
+- Download scheduling.
+- Retry with exponential backoff.
+- Expired URL handling.
+- Duplicate task detection.
+- Crash-safe queue persistence.
+- Low-storage warnings.
+- Download completion alerts.
+- Failed download recovery.
+- Partial-file cleanup.
+- Safe cancellation.
+- Automatic progress synchronization.
+
+All queue buttons must work.
+
+Show clear explanations when resume or scheduling is not supported for a particular source or Android version.
+
+---
+
+# PHASE 8 — STORAGE LOCATION SELECTION
+
+The Windows application previously had issues when switching from C: to D:.
+
+The Android version must avoid comparable storage bugs.
+
+Support:
+
+- App-specific storage.
+- Downloads collection.
+- User-selected folders where Android permits access.
+- Supported SD-card storage locations.
+- Persistent storage permissions.
+- File export and sharing.
+- Space availability checks.
+- Output filename sanitization.
+- Storage permission recovery.
+
+Use MediaStore and the Android Storage Access Framework.
+
+If the user selects an SD-card folder, ensure the application retains valid access and correctly writes the completed file.
+
+Do not hardcode a single output directory.
+
+For Android versions that restrict access to certain directory roots, use the supported system picker and explain the limitation.
+
+If media processing requires temporary application storage, validate sufficient space and safely copy the completed verified file into the chosen destination.
+
+Never report success before the file is actually saved.
+
+---
+
+# PHASE 9 — DEVELOPER AND STANDARD USER ACCOUNTS
+
+This is an essential requirement.
+
+I am the developer and must receive all premium features.
+
+Normal users must have a maximum downloadable video resolution of 1080p.
+
+## Developer mode
+
+Provide full access to:
+
+- 1440p / 2K.
+- 2160p / 4K.
+- 4320p / 8K where available.
+- Best Available.
+- Original Source Format.
+- Batch downloading.
+- Advanced verification.
+- Scheduling.
+- Advanced queue management.
+- All implemented premium features.
+
+## Standard mode
+
+Allow video download quality up to:
+
+- 480p.
+- 720p.
+- 1080p.
+
+Higher video resolutions must be disabled or visually marked Premium.
+
+The backend must enforce a 1080p maximum independently of the UI.
+
+Enforce restrictions for:
+
+- Manual selection.
+- Best Available.
+- Exact format IDs.
+- Bulk imports.
+- Retry.
+- Resume.
+- Recovered tasks.
+- Cloud-hosted videos.
+- All downloader entrypoints.
+
+For cloud files available only above 1080p, offer a permitted 1080p conversion only after explicit user confirmation, if technically feasible; otherwise explain the limitation.
+
+Do not silently save the higher-resolution original to a standard user's storage.
+
+## Developer authentication
+
+Implement a secure developer access system.
+
+Possible approach:
+
+- Private developer build variant.
+- Verified developer license.
+- Signed server-issued entitlement.
+- Securely validated account role.
+
+Do not use an editable JSON value as the only premium-security mechanism.
+
+Do not embed master passwords or private signing keys inside the public APK.
+
+## Premium UI
+
+Recreate the reference image's purple Premium Features panel.
+
+For standard users:
+
+- Show locked premium features.
+- Offer an upgrade-information page.
+- Keep the UI elegant.
+
+For developer users:
+
+- Show Premium Active.
+- Unlock supported premium controls.
+- Do not show unnecessary payment prompts.
+
+If subscriptions are not implemented, do not create fake purchase buttons or claim an upgrade was purchased.
+
+---
+
+# PHASE 10 — ADVANCED VIDEO PROCESSING
+
+Add compatible media processing functionality.
+
+Support, where technically feasible:
+
+- Audio/video merging.
+- MP4 output.
+- Media metadata extraction.
+- H.264/AAC compatibility conversion.
+- Video checksum calculation.
+- Audio-only extraction for authorized content.
+- Subtitle handling.
+- Safe temporary-file cleanup.
+
+Provide progress reporting for long conversions.
+
+Avoid unnecessary transcoding.
+
+Warn users about:
+
+- Additional processing time.
+- Storage consumption.
+- Device heating.
+- Battery consumption.
+- Quality loss.
+
+Review licensing obligations for bundled media-processing libraries.
+
+Do not assume a full desktop FFmpeg executable can be used unchanged on Android.
+
+---
+
+# PHASE 11 — PREMIUM MOBILE ANIMATIONS
+
+Implement tasteful animations:
+
+- Neon breathing glow.
+- Animated download icon.
+- Smooth progress bars.
+- Download speed graph.
+- Card hover-equivalent press feedback.
+- Screen transitions.
+- Verification check animation.
+- Success and error states.
+- Loading skeletons.
+- Premium button glow.
+- Animated storage indicators.
+
+Animations must remain smooth and avoid excessive battery usage.
+
+Respect Android accessibility and reduced-motion settings.
+
+Make the application feel like a polished commercial product, not an experimental prototype.
+
+---
+
+# PHASE 12 — SECURITY AND PRIVACY
+
+Implement robust security.
+
+Include:
+
+- HTTPS validation.
+- URL scheme restrictions.
+- SSRF protections.
+- DNS rebinding defenses where applicable.
+- Redirect validation.
+- Input sanitization.
+- Safe output filenames.
+- Directory access validation.
+- Secure login flows.
+- Android Keystore integration.
+- Sensitive data protection.
+- Auth-token and signed-URL redaction.
+- Safe diagnostic logging.
+- Downloaded-file integrity checks.
+- No unnecessary permissions.
+- Privacy-first operation.
+
+For authentication, use official login/authorization workflows when available.
+
+Do not extract browser passwords, decrypt protected browser cookies or access other applications' private storage.
+
+Never embed backend API secrets in the APK.
+
+Do not use insecure TLS verification or disable security checks to make downloading appear successful.
+
+User data should remain local unless a clearly disclosed optional cloud feature requires otherwise.
+
+---
+
+# PHASE 13 — FIRST-RUN EXPERIENCE
+
+Create a premium onboarding sequence.
+
+Screens:
+
+1. Welcome to Universal HD Video Downloader.
+2. App feature overview.
+3. Choose download destination.
+4. Configure Wi-Fi or mobile-data preferences.
+5. Configure notifications.
+6. Review privacy information.
+7. Check license status.
+8. Open dashboard.
+
+Make the first-run experience attractive, clear and easy to complete.
+
+Store completion state.
+
+---
+
+# PHASE 14 — DIAGNOSTIC ERROR SYSTEM
+
+Implement structured failure reporting.
+
+Examples:
+
+- NETWORK_TIMEOUT.
+- DNS_FAILURE.
+- CONNECTION_INTERRUPTED.
+- HTTP_AUTH_FAILURE.
+- SESSION_EXPIRED.
+- PREMIUM_ENTITLEMENT_UNAVAILABLE.
+- DRM_PROTECTION.
+- GEO_RESTRICTION.
+- UNSUPPORTED_SOURCE.
+- SOURCE_UNAVAILABLE.
+- PREVIEW_ONLY.
+- MEDIA_FORMAT_UNAVAILABLE.
+- MEDIA_MERGE_FAILURE.
+- INSUFFICIENT_STORAGE.
+- STORAGE_PERMISSION_DENIED.
+- FILE_CORRUPTION.
+- VERIFICATION_UNCERTAIN.
+- BACKGROUND_EXECUTION_RESTRICTED.
+
+Show understandable, helpful recovery messages.
+
+Allow exporting redacted diagnostics.
+
+Never show raw stack traces or secrets to ordinary users.
+
+---
+
+# PHASE 15 — AUTOMATED TESTING
+
+Build real automated tests.
+
+Test:
+
+### Download engine
+
+- Accessible public video downloading.
+- Full-length verification.
+- HLS/DASH streams.
+- Audio/video merge.
+- Quality selection.
+- Download interruption.
+- Pause/resume.
+- Corrupt files.
+- Network errors.
+- Retry behavior.
+
+### Website adapters
+
+- Supported TeraBox test links.
+- Supported DiskWala test links.
+- Expired links.
+- Password-protected shares where authorized.
+- Unavailable files.
+- Preview-only video classification.
+- DRM restrictions.
+- Authentication failures.
+
+### Accounts and licensing
+
+- Standard 1080p limit.
+- Developer feature access.
+- Locked UI controls.
+- Backend enforcement.
+- Invalid or expired licenses.
+- Unauthorized role changes.
+
+### Android integration
+
+- Share Intent.
+- Clipboard handling.
+- Folder selection.
+- SD-card access where available.
+- Persistent URI permissions.
+- Background downloads.
+- Process-death recovery.
+- Notifications.
+- Local video player.
+- Database persistence.
+
+### UI
+
+- Dashboard screenshots.
+- Responsive layouts.
+- Small phone screens.
+- Large phones.
+- Portrait orientation.
+- Landscape player.
+- Dark theme.
+- Font scaling.
+- Accessibility.
+
+Use authorized public sample media and test fixtures.
+
+Do not invent successful website compatibility tests.
+
+---
+
+# PHASE 16 — VISUAL SCREENSHOT VERIFICATION
+
+The attached Windows reference image is essential.
+
+Do not build a completely different mobile UI.
+
+Follow this procedure:
+
+1. Analyze the reference colors and components.
+2. Create a mobile layout specification.
+3. Implement screens using Jetpack Compose.
+4. Launch the app in an Android emulator.
+5. Capture actual application screenshots.
+6. Compare the theme, icons, cards, spacing and typography with the reference style.
+7. Correct layout and visual defects.
+8. Test on multiple phone sizes.
+9. Repeat until the design is consistently premium and visually faithful.
+
+Generate:
+
+- `mobile_dashboard.png`
+- `downloads_screen.png`
+- `queue_screen.png`
+- `history_screen.png`
+- `player_screen.png`
+- `settings_screen.png`
+- `premium_screen.png`
+- `UI_VISUAL_REPORT.md`
+
+The screenshots must come from the actual running app, not unrelated generated mockups.
+
+Use actual reference assets when available and appropriately licensed.
+
+---
+
+# PHASE 17 — PERFORMANCE OPTIMIZATION
+
+Optimize:
+
+- Startup time.
+- Smooth scrolling.
+- Background memory usage.
+- Download worker concurrency.
+- Battery consumption.
+- Thumbnail caching.
+- Database queries.
+- UI recomposition.
+- Media playback.
+- Network retries.
+- Storage writes.
+
+Avoid unnecessary background polling.
+
+Test downloads while the phone is locked and when the app moves between foreground and background, subject to Android's execution limits.
+
+Measure real performance instead of fabricating benchmarks.
+
+---
+
+# PHASE 18 — APK, RELEASE AND INSTALLATION
+
+Produce an actual Android application package.
+
+Deliver:
+
+1. Complete Kotlin source code.
+2. Gradle configuration.
+3. AndroidManifest configuration.
+4. Working Jetpack Compose screens.
+5. Functional downloader engine.
+6. Cloud-source adapters.
+7. Persistent database.
+8. Android storage integration.
+9. Premium access enforcement.
+10. Automated tests.
+11. Debug APK for device testing.
+12. Release APK or AAB when signing credentials are available.
+13. Installation instructions.
+14. Privacy/security documentation.
+15. Website compatibility report.
+16. Release notes.
+
+Use separate signing configurations for development and release.
+
+Never invent signing credentials or embed private signing keys in the repository.
+
+If Google Play distribution is intended, review current Google Play policies, content requirements, permissions and applicable purchase rules before publication.
+
+---
+
+# PHASE 19 — COMPLETE DEVELOPMENT WORKFLOW
+
+Do not stop after writing a plan.
+
+Perform the work in this order:
+
+**Stage 1:** Create and validate the Android architecture.
+
+**Stage 2:** Implement the dashboard and core navigation.
+
+**Stage 3:** Build the real downloader and storage system.
+
+**Stage 4:** Add persistent downloads and background execution.
+
+**Stage 5:** Add quality selection, media merging and integrity verification.
+
+**Stage 6:** Implement TeraBox, DiskWala and other supported authorized source adapters.
+
+**Stage 7:** Implement Developer and Standard access restrictions.
+
+**Stage 8:** Add the video player, history and advanced queue manager.
+
+**Stage 9:** Implement security, licensing and diagnostics.
+
+**Stage 10:** Refine the premium dashboard against the reference image.
+
+**Stage 11:** Run automated tests and real Android integration tests.
+
+**Stage 12:** Build and install the APK.
+
+**Stage 13:** Fix actual functional and visual issues.
+
+**Stage 14:** Package the final tested deliverables and document limitations.
+
+Continue implementing within the available environment. If tooling or platform restrictions prevent completion, clearly document the blocker rather than replacing the requested functionality with a mock.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+I want a **real, beautiful, functional, premium Android video downloader**, not a UI demo.
+
+It must:
+
+- Look like the mobile adaptation of my reference Windows dashboard.
+- Have a futuristic neon cyan/blue/purple premium interface.
+- Download complete accessible videos instead of silently saving previews.
+- Support multiple website types through real, tested adapters.
+- Support authorized TeraBox and DiskWala links where technically available.
+- Support Android sharing directly into the application.
+- Support background downloads within Android platform limits.
+- Support user-selected storage and SD cards where permitted.
+- Include a built-in video player.
+- Include queue, history, notifications and a performance graph.
+- Include real video integrity verification.
+- Give the developer all implemented premium features.
+- Restrict standard users to a maximum video resolution of 1080p.
+- Preserve user privacy.
+- Never bypass DRM, premium paywalls or unauthorized access controls.
+- Pass functional and UI tests.
+- Produce an installable Android APK.
+
+**Do not claim that a feature works until it has been implemented and tested.**
+
+The finished product must feel like a professionally engineered premium Android application, with real functionality behind every control.

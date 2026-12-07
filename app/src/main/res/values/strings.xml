@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Universal HD Video Downloader</string>
+    <string name="app_subtitle">PRO MEDIA ENGINE &amp; VERIFIER</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_history">History</string>
+    <string name="nav_player">Player</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_analyze">Analyze</string>
+    <string name="action_start_download">START DOWNLOAD</string>
+    <string name="action_batch_import">Batch TXT</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_notifications">Notifications</string>
+    <string name="status_verified_complete">VERIFIED_COMPLETE</string>
+    <string name="status_completed_unverified">COMPLETED_UNVERIFIED</string>
+    <string name="status_preview_only">PREVIEW_ONLY</string>
+    <string name="status_access_required">ACCESS_REQUIRED</string>
+    <string name="status_drm_protected">DRM_PROTECTED</string>
+    <string name="status_failed">FAILED</string>
+    <string name="notification_channel_name">Video Downloads</string>
+    <string name="notification_channel_desc">Active HD video transfer progress and verification alerts</string>
+</resources>

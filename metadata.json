@@ -1,0 +1,6 @@
+{
+  "name": "Universal HD Video Downloader",
+  "description": "Premium mobile HD video downloader with full-video verification, HLS/DASH & cloud share adapters, queue manager, background transfers, and built-in Media3 player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
